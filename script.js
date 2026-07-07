@@ -44,7 +44,7 @@ const accounts = [
   ["8060", "Nachlaesse an Kunden Warengruppe I", "Erlosminderung"],
   ["8070", "Kundenboni Warengruppe I", "Erlosminderung"],
   ["8080", "Kundenskonti Warengruppe I", "Erlosminderung"],
-  ["8710", "Entnahme von Waren", "Ertrag"],
+  ["8710", "Sonstige Erloese - Entnahme von Waren", "Ertrag"],
   ["8730", "Mietertraege", "Ertrag"],
   ["8810", "Erloese aus innergemeinschaftlicher Lieferung", "Ertrag"],
   ["8820", "Erloese aus Warenausfuhr in Drittlaender", "Ertrag"],
