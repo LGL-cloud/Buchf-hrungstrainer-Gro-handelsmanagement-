@@ -1003,8 +1003,8 @@ function randomPrivateWithdrawal() {
 
   const amount = taxableAmount(randomAmount(120, 1400, 20));
   return {
-    text: `Der Unternehmer entnimmt Handelswaren der Warengruppe I fuer private Zwecke: ${amount.phrase}.`,
-    hint: "Bei einer Warenentnahme wird privat belastet. Entnahme von Waren und Umsatzsteuer stehen im Haben.",
+    text: `Der Unternehmer entnimmt Handelswaren der Warengruppe I fuer private Zwecke: ${amount.phrase}. Die Warenentnahme ist wie ein sonstiger Erloes zu behandeln.`,
+    hint: "Bei einer Warenentnahme wird privat belastet. Die Entnahme von Waren ist ein sonstiger Erloes und steht mit der Umsatzsteuer im Haben.",
     solution: [
       line("debit", "1610", amount.gross),
       line("credit", "8710", amount.net),
