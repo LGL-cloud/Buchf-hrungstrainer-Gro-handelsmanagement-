@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Buchungstrainer GKR Gross- und Aussenhandel</title>
+    <link rel="stylesheet" href="styles.css?v=20260707-6">
+  </head>
+  <body>
+    <main class="trainer-shell">
+      <header class="hero-bar">
+        <span class="hero-title">Buchführungstrainer GKR</span>
+        <span class="hero-subtitle">Groß- und Außenhandelsmanagement</span>
+      </header>
+
+      <nav class="practice-nav" aria-label="Aufgabenart">
+        <div class="practice-group practice-group-main">
+          <span>Grundtraining</span>
+          <button class="practice-button active" type="button" data-practice="basic">Grundfälle</button>
+          <button class="practice-button" type="button" data-practice="private-withdrawals">Privatentnahmen</button>
+          <button class="practice-button" type="button" data-practice="private-deposits">Privateinlagen</button>
+        </div>
+        <div class="practice-group">
+          <span>Sonderfälle Einkauf</span>
+          <button class="practice-button" type="button" data-practice="purchase-specials">Alle</button>
+          <button class="practice-button" type="button" data-practice="purchase-goods">Wareneinkauf</button>
+          <button class="practice-button" type="button" data-practice="purchase-freight">Bezugskosten</button>
+          <button class="practice-button" type="button" data-practice="purchase-returns">Rücksendungen</button>
+          <button class="practice-button" type="button" data-practice="purchase-discounts">Nachlässe</button>
+          <button class="practice-button" type="button" data-practice="purchase-boni">Boni</button>
+          <button class="practice-button" type="button" data-practice="purchase-skonto">Skonti</button>
+        </div>
+        <div class="practice-group">
+          <span>Sonderfälle Verkauf</span>
+          <button class="practice-button" type="button" data-practice="sales-specials">Alle</button>
+          <button class="practice-button" type="button" data-practice="sales-goods">Warenverkauf</button>
+          <button class="practice-button" type="button" data-practice="sales-returns">Rücksendungen</button>
+          <button class="practice-button" type="button" data-practice="sales-discounts">Nachlässe</button>
+          <button class="practice-button" type="button" data-practice="sales-boni">Boni</button>
+          <button class="practice-button" type="button" data-practice="sales-skonto">Skonti</button>
+        </div>
+      </nav>
+
+      <section class="trainer-panel" aria-label="Buchungstrainer">
+        <section class="case-section">
+          <p id="taskMeta" class="task-meta">Aufgabe 1</p>
+          <h1>Der Geschäftsfall</h1>
+          <p id="taskText" class="task-text"></p>
+          <div id="hintBox" class="hint-box" hidden></div>
+        </section>
+
+        <section class="journal-section" aria-label="Grundbuch">
+          <h2>Grundbuch</h2>
+          <form id="entryForm" class="booking-form">
+            <div class="booking-area">
+              <div class="booking-column">
+                <h3>Soll-Konto</h3>
+                <div id="debitLines" class="side-lines"></div>
+              </div>
+
+              <div class="amount-column">
+                <h3>Soll-Betrag</h3>
+                <div id="debitAmounts" class="amount-lines"></div>
+              </div>
+
+              <div class="booking-column">
+                <h3>Haben-Konto</h3>
+                <div id="creditLines" class="side-lines"></div>
+              </div>
+
+              <div class="amount-column">
+                <h3>Haben-Betrag</h3>
+                <div id="creditAmounts" class="amount-lines"></div>
+              </div>
+            </div>
+          </form>
+        </section>
+
+        <div class="action-row">
+          <button class="primary-button" id="checkButton" type="button">Kontrollieren</button>
+          <button class="primary-button" id="nextButton" type="button">Neue Aufgabe</button>
+          <button class="secondary-button lesson-button" id="lessonButton" type="button">Lernweg starten</button>
+          <button class="primary-button" id="solutionButton" type="button">Lösung</button>
+          <button class="secondary-button" id="hintButton" type="button">Tipp</button>
+        </div>
+
+        <div id="feedback" class="feedback" aria-live="polite"></div>
+      </section>
+
+      <footer class="stats-bar" aria-live="polite">
+        <strong>Statistik - aktuell:</strong>
+        <span>Aufgaben: <b id="taskCount">0</b></span>
+        <span>richtig: <b id="rightCount">0</b></span>
+        <span>falsch: <b id="wrongCount">0</b></span>
+      </footer>
+    </main>
+
+    <template id="accountInputTemplate">
+      <input class="account-input" list="accountOptions" placeholder="Kontonummer oder Konto" autocomplete="off">
+    </template>
+
+    <template id="amountInputTemplate">
+      <label class="money-field">
+        <input class="amount-input" inputmode="decimal" placeholder="0,00">
+        <span>EUR</span>
+      </label>
+    </template>
+
+    <datalist id="accountOptions"></datalist>
+
+    <script src="script.js"></script>
+  </body>
+</html>

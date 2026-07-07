@@ -1,0 +1,496 @@
+:root {
+  color-scheme: light;
+  --page: #f4f7f4;
+  --panel: #fbfdfb;
+  --ink: #17211c;
+  --muted: #647168;
+  --line: #7d8a80;
+  --line-soft: #cfd8cf;
+  --bar: #427d68;
+  --button-top: #2c8c73;
+  --button-bottom: #145d4c;
+  --button-alt-top: #f7fbf8;
+  --button-alt-bottom: #dfe9e2;
+  --blue: #2f46d7;
+  --red: #b64040;
+  --green: #167045;
+  --warm: #cf5c36;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--page);
+  color: var(--ink);
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+.trainer-shell {
+  width: min(98vw, 1880px);
+  min-height: calc(100vh - 8px);
+  margin: 0 auto;
+  padding: 28px 0 34px;
+  background: var(--page);
+}
+
+.hero-bar {
+  width: calc(100% - 24px);
+  margin: 0 auto 20px;
+  padding: 20px 24px 22px;
+  background: var(--bar);
+  color: #ffffff;
+  text-align: center;
+  line-height: 1.08;
+  box-shadow: 0 2px 0 rgba(23, 33, 28, 0.08);
+}
+
+.hero-title,
+.hero-subtitle {
+  display: block;
+}
+
+.hero-title {
+  font-size: 40px;
+  font-weight: 700;
+}
+
+.hero-subtitle {
+  margin-top: 5px;
+  font-size: 24px;
+  font-weight: 400;
+  opacity: 0.92;
+}
+
+.practice-nav {
+  width: calc(100% - 24px);
+  margin: 0 auto 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.practice-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 9px;
+  min-width: 0;
+  padding: 10px 12px;
+  border: 2px solid #d0dad4;
+  border-radius: 8px;
+  background: #ffffff;
+  box-shadow: 0 1px 0 rgba(23, 33, 28, 0.04);
+}
+
+.practice-group span {
+  flex: 0 0 210px;
+  color: #31433b;
+  font-size: 19px;
+  font-weight: 700;
+  line-height: 1.15;
+  padding: 0 6px 0 0;
+}
+
+.practice-group-main span {
+  flex-basis: 210px;
+}
+
+.practice-button {
+  flex: 0 1 auto;
+  min-height: 48px;
+  border: 2px solid #c9d3cd;
+  border-radius: 8px;
+  padding: 8px 18px;
+  background: #ffffff;
+  color: var(--ink);
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.08;
+  white-space: nowrap;
+  overflow-wrap: normal;
+  box-shadow: 0 1px 0 rgba(23, 33, 28, 0.04);
+}
+
+.practice-button.active {
+  border-color: var(--bar);
+  background: var(--bar);
+  color: #ffffff;
+}
+
+.practice-button:hover {
+  filter: brightness(0.97);
+}
+
+.trainer-panel {
+  width: calc(100% - 24px);
+  margin: 0 auto;
+  padding: 44px 80px 38px;
+  border: 3px solid #81948a;
+  background: var(--panel);
+}
+
+.case-section {
+  min-height: 160px;
+}
+
+.task-meta {
+  margin: 0 0 10px;
+  color: var(--muted);
+  font-size: 24px;
+  font-weight: 700;
+}
+
+h1,
+h2,
+h3,
+p {
+  margin-top: 0;
+}
+
+h1 {
+  margin-bottom: 34px;
+  font-size: 44px;
+  line-height: 1.1;
+}
+
+h2 {
+  margin-bottom: 12px;
+  font-size: 42px;
+  line-height: 1.1;
+}
+
+h3 {
+  margin: 0 0 10px;
+  font-size: 24px;
+  line-height: 1.1;
+}
+
+.task-text {
+  margin-bottom: 36px;
+  font-size: 38px;
+  line-height: 1.4;
+}
+
+.hint-box {
+  margin: 0 0 22px;
+  padding: 12px 14px;
+  border: 1px solid #cddfae;
+  background: #f3f8e8;
+  font-size: 19px;
+}
+
+.journal-section {
+  margin-top: 16px;
+}
+
+.journal-section::after {
+  content: "Beträge können ohne Tausenderpunkt und bei ,00 auch ohne Nachkommastellen eingegeben werden, zum Beispiel 43500 statt 43.500,00.";
+  display: block;
+  margin: 0 0 24px;
+  color: var(--muted);
+  font-size: 24px;
+}
+
+.booking-form {
+  margin-top: 0;
+}
+
+.booking-area {
+  display: grid;
+  grid-template-columns: minmax(250px, 1.15fr) minmax(150px, 0.58fr) minmax(250px, 1.15fr) minmax(150px, 0.58fr);
+  gap: 26px 22px;
+  padding: 24px 32px 28px;
+  border: 2px solid var(--line-soft);
+  background: #ffffff;
+}
+
+.booking-column,
+.amount-column {
+  min-width: 0;
+}
+
+.booking-area h3 {
+  font-size: 20px;
+  white-space: nowrap;
+}
+
+.side-lines,
+.amount-lines {
+  display: grid;
+  gap: 13px;
+}
+
+.account-input,
+.amount-input {
+  width: 100%;
+  height: 38px;
+  border: 2px solid #8b9a90;
+  background: #ffffff;
+  color: var(--ink);
+  font-size: 17px;
+}
+
+.account-input {
+  padding: 6px 9px;
+}
+
+.amount-input {
+  padding: 6px 8px;
+  text-align: right;
+}
+
+.account-input:focus,
+.amount-input:focus {
+  outline: 3px solid rgba(31, 122, 99, 0.18);
+  border-color: var(--bar);
+}
+
+.money-field {
+  display: grid;
+  grid-template-columns: minmax(90px, 1fr) auto;
+  gap: 6px;
+  align-items: center;
+  font-size: 25px;
+}
+
+.action-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin: 42px 0 0;
+}
+
+.primary-button,
+.secondary-button {
+  min-width: 218px;
+  min-height: 49px;
+  border: 0;
+  border-radius: 6px;
+  padding: 9px 24px;
+  background: linear-gradient(var(--button-top), var(--button-bottom));
+  color: #ffffff;
+  font-size: 24px;
+  font-weight: 700;
+}
+
+.secondary-button {
+  min-width: 112px;
+  border: 1px solid #b8c7bd;
+  background: linear-gradient(var(--button-alt-top), var(--button-alt-bottom));
+  color: var(--ink);
+}
+
+.lesson-button {
+  min-width: 205px;
+  border-color: #b9976a;
+  background: linear-gradient(#fff7df, #ead8ad);
+  color: #3b2a13;
+}
+
+.primary-button:hover,
+.secondary-button:hover {
+  filter: brightness(1.08);
+}
+
+.primary-button:active,
+.secondary-button:active {
+  transform: translateY(1px);
+}
+
+.feedback {
+  display: none;
+  max-width: 850px;
+  margin: 24px auto 0;
+  padding: 12px 14px;
+  border: 1px solid var(--line-soft);
+  background: #ffffff;
+  font-size: 18px;
+}
+
+.feedback.show {
+  display: block;
+}
+
+.feedback.ok {
+  border-color: #98c7ad;
+  background: #edf8f2;
+}
+
+.feedback.error {
+  border-color: #e4a39f;
+  background: #fff0ef;
+}
+
+.feedback h3 {
+  margin-bottom: 8px;
+  font-size: 20px;
+}
+
+.feedback p {
+  margin-bottom: 0;
+}
+
+.solution-lines {
+  margin: 8px 0 0;
+  padding-left: 22px;
+}
+
+.solution-lines li {
+  margin: 4px 0;
+}
+
+.stats-bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 30px;
+  margin-top: 22px;
+  color: var(--muted);
+  font-size: 24px;
+}
+
+.stats-bar strong {
+  color: #5a5a5a;
+}
+
+#wrongCount {
+  color: var(--red);
+}
+
+#rightCount {
+  color: var(--green);
+}
+
+@media (max-width: 980px) {
+  .hero-bar,
+  .practice-nav,
+  .trainer-panel {
+    width: calc(100% - 32px);
+  }
+
+  .practice-nav {
+    gap: 8px;
+  }
+
+  .practice-group span {
+    flex: 1 0 100%;
+  }
+
+  .trainer-panel {
+    padding: 22px;
+  }
+
+  .hero-bar {
+    padding: 18px;
+  }
+
+  .hero-title {
+    font-size: 32px;
+  }
+
+  .hero-subtitle {
+    font-size: 20px;
+  }
+
+  .practice-button {
+    min-height: 50px;
+    font-size: 18px;
+    white-space: normal;
+  }
+
+  .booking-area {
+    grid-template-columns: 1fr 1fr;
+    gap: 18px 28px;
+    padding: 18px;
+  }
+
+  .booking-area h3 {
+    white-space: normal;
+  }
+
+  .task-text {
+    font-size: 25px;
+  }
+}
+
+@media (max-width: 640px) {
+  .trainer-shell {
+    width: 100%;
+    min-height: 100vh;
+    padding: 16px 0 24px;
+  }
+
+  .hero-bar {
+    padding: 12px;
+  }
+
+  .hero-title {
+    font-size: 26px;
+  }
+
+  .hero-subtitle {
+    font-size: 17px;
+  }
+
+  .practice-group {
+    display: flex;
+  }
+
+  .practice-button {
+    flex: 1 1 calc(50% - 8px);
+    min-height: 46px;
+    font-size: 16px;
+  }
+
+  .trainer-panel {
+    padding: 18px 14px;
+  }
+
+  h1,
+  h2 {
+    font-size: 24px;
+  }
+
+  h3 {
+    font-size: 19px;
+  }
+
+  .task-text {
+    font-size: 21px;
+  }
+
+  .journal-section::after {
+    font-size: 16px;
+  }
+
+  .booking-area {
+    grid-template-columns: 1fr;
+  }
+
+  .primary-button,
+  .secondary-button {
+    width: 100%;
+    min-width: 0;
+    font-size: 21px;
+  }
+
+  .stats-bar {
+    gap: 12px 18px;
+    padding: 0 16px;
+    font-size: 19px;
+  }
+}
